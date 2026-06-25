@@ -1,0 +1,297 @@
+import os
+from weasyprint import HTML
+
+html_content = """
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Acordo de Parceria e Gestão de Comunicação</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #fdfaf6;
+            @bottom-right {
+                content: counter(page) " / " counter(pages);
+                font-family: Arial, sans-serif;
+                font-size: 9pt;
+                color: #8c7b6e;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #2c2520;
+            background-color: #fdfaf6;
+        }
+        
+        .header-container {
+            border-bottom: 2px solid #8c6239;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 20pt;
+            color: #5c3a21;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #8c6239;
+            margin: 0;
+        }
+        
+        p {
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+        
+        .intro-box {
+            background-color: #f5efe6;
+            padding: 15px;
+            border-left: 4px solid #8c6239;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        h2 {
+            font-size: 13pt;
+            color: #5c3a21;
+            border-bottom: 1px solid #d9c5b2;
+            padding-bottom: 4px;
+            margin: 25px 0 12px 0;
+            text-transform: uppercase;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-size: 11pt;
+            color: #8c6239;
+            margin: 15px 0 8px 0;
+            text-transform: uppercase;
+            page-break-after: avoid;
+        }
+        
+        ul {
+            margin: 0 0 15px 0;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+        
+        .option-container {
+            background-color: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .option-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #5c3a21;
+            margin-top: 0;
+            margin-bottom: 5px;
+            border-bottom: 2px solid #8c6239;
+            padding-bottom: 3px;
+        }
+        
+        .investment {
+            font-weight: bold;
+            color: #c8641a;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box {
+            background-color: #fff9f2;
+            border: 1px dashed #d9c5b2;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        
+        .signatures-table {
+            display: table;
+            width: 100%;
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .signature-row {
+            display: table-row;
+        }
+        
+        .signature-cell {
+            display: table-cell;
+            width: 50%;
+            padding: 20px;
+            vertical-align: top;
+        }
+        
+        .line {
+            border-top: 1px solid #2c2520;
+            margin-top: 40px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Acordo de Parceria e Gestão de Comunicação</h1>
+        <div class="subtitle">Fazenda Resgatinho</div>
+    </div>
+
+    <div class="intro-box">
+        <p>Este acordo tem como objetivo organizar uma parceria de trabalho entre a <strong>Fazenda Resgatinho</strong>, representada por <strong>Alexandre</strong>, e <strong>Felipe</strong>, responsável pela gestão de comunicação, presença digital e estratégias de divulgação.</p>
+        <p>A proposta desta parceria é valorizar tudo o que a Fazenda Resgatinho oferece: sua história, natureza, trilhas, experiências, produtos artesanais, cachaças, doces, rapaduras e momentos especiais vividos pelos visitantes.</p>
+        <p>O trabalho será realizado com respeito à identidade da Fazenda, buscando fortalecer sua imagem, atrair novos visitantes e ampliar oportunidades de divulgação e venda.</p>
+    </div>
+
+    <h2>1. Período da Parceria</h2>
+    <p>A parceria terá duração inicial de 6 meses, contados a partir da data de início acordada entre as partes.</p>
+    <p>Esse período foi pensado para permitir a organização da presença digital, a criação de uma rotina de comunicação e o desenvolvimento das estratégias da Fazenda.</p>
+    <p>Durante a parceria, Alexandre e Felipe poderão conversar com liberdade sobre ajustes, novas ideias e melhorias necessárias para o bom andamento do trabalho.</p>
+
+    <h2>2. Plano Escolhido</h2>
+    <p>No início da parceria, será escolhido um dos planos abaixo.</p>
+
+    <div class="option-container">
+        <div class="option-title">OPÇÃO 1 — GESTÃO DIGITAL E COMERCIAL</div>
+        <div class="investment">Investimento mensal: R$ 650,00</div>
+        <p>Este plano é voltado para a administração da presença digital da Fazenda, atendimento aos interessados e criação de oportunidades comerciais.</p>
+        
+        <h3>Gestão digital e atendimento</h3>
+        <ul>
+            <li>Administração da presença digital da Fazenda Resgatinho;</li>
+            <li>Organização do Instagram, destaques, links e comunicação;</li>
+            <li>Resposta e direcionamento de mensagens recebidas;</li>
+            <li>Organização de informações para facilitar o atendimento de visitantes;</li>
+            <li>Criação de ideias, pautas, legendas e campanhas;</li>
+            <li>Estratégias para divulgar visitas, trilhas, cachaças, doces, rapaduras e demais experiências da Fazenda;</li>
+            <li>Organização de uma comunicação mais clara para quem deseja visitar, comprar ou conhecer a Fazenda.</li>
+        </ul>
+
+        <h3>Estratégia comercial e expansão local</h3>
+        <ul>
+            <li>Busca de oportunidades para inserir cachaças, doces e outros produtos da Fazenda em comércios locais;</li>
+            <li>Prospecção de possíveis parceiros, como empórios, mercados, restaurantes, pousadas e lojas regionais;</li>
+            <li>Criação de abordagens e materiais de apresentação para possíveis parceiros;</li>
+            <li>Acompanhamento das oportunidades comerciais iniciadas durante a parceria;</li>
+            <li>Sugestões de estratégias para ampliar a presença da Fazenda na região.</li>
+        </ul>
+
+        <h3>Valores por resultado</h3>
+        <p>Além do investimento mensal, poderão ser aplicados os seguintes valores quando os resultados forem originados diretamente por atendimentos, divulgações, estratégias ou negociações conduzidas por Felipe:</p>
+        <ul>
+            <li>R$ 6,00 por pessoa em grupos ou excursões fechados;</li>
+            <li>R$ 7,00 por pessoa quando Felipe também conduzir a trilha como guia e realizar a cobertura de fotos e vídeos durante a experiência;</li>
+            <li><strong>10% recorrente</strong> sobre o valor de todos os pedidos de produtos pagos pelos comércios parceiros fechados por Felipe (bebidas, doces ou outros produtos da Fazenda).</li>
+        </ul>
+        <div class="highlight-box">
+            <p>Os valores por pessoa serão calculados de acordo com a quantidade de visitantes que comparecerem à experiência.</p>
+            <p>A comissão recorrente sobre os comércios fechados será devida a cada pedido faturado e pago pelo respectivo comércio.</p>
+        </div>
+    </div>
+
+    <div class="option-container">
+        <div class="option-title">OPÇÃO 2 — GESTÃO COMPLETA DA FAZENDA</div>
+        <div class="investment">Investimento mensal: R$ 1.350,00</div>
+        <p>Este plano inclui tudo o que está presente no Plano Gestão Digital e Comercial, com acompanhamento mais completo da comunicação, produção de conteúdos e estratégias da Fazenda.</p>
+        
+        <h3>Inclui</h3>
+        <ul>
+            <li>Administração completa da presença digital;</li>
+            <li>Organização e acompanhamento dos canais de comunicação;</li>
+            <li>Resposta e direcionamento de mensagens;</li>
+            <li>Criação de conteúdos, ideias, roteiros, legendas, capas e campanhas;</li>
+            <li>Planejamento de temas para mostrar a Fazenda de forma constante;</li>
+            <li>Produção e edição de conteúdos sobre trilhas, visitas, produtos, cachaças, doces, rapaduras, animais, natureza e história;</li>
+            <li>Cobertura de momentos importantes, grupos, experiências e ações especiais, conforme alinhamento;</li>
+            <li>Estratégias para atrair visitantes, grupos, excursões e novos parceiros comerciais;</li>
+            <li>Apoio na apresentação de produtos para comércios locais;</li>
+            <li>Sugestões de campanhas para feriados, datas especiais e períodos de maior movimento;</li>
+            <li>Acompanhamento do que desperta mais interesse para orientar os próximos conteúdos e ações.</li>
+        </ul>
+        <p>Neste plano, não haverá comissão, porcentagem ou valor adicional por pessoa. O trabalho descrito estará incluído no investimento mensal, respeitando o planejamento e os alinhamentos realizados entre as partes.</p>
+    </div>
+
+    <h2>3. Forma de Pagamento</h2>
+    <p>O pagamento mensal será realizado até o dia ____ de cada mês, por meio a ser combinado entre as partes.</p>
+    <p>No Plano Gestão Digital e Comercial, os valores por resultado serão pagos após a realização da visita, trilha, grupo ou excursão.</p>
+    <p>No caso de comércios parceiros fechados por Felipe, a comissão recorrente de 10% será paga após a confirmação do pagamento de cada pedido realizado pelo comércio.</p>
+
+    <h2>4. Organização e Comunicação</h2>
+    <p>Para que o trabalho seja realizado da melhor forma, a Fazenda Resgatinho se compromete a informar com antecedência, sempre que possível:</p>
+    <ul>
+        <li>Datas de visitas, grupos, eventos e experiências;</li>
+        <li>Novidades da Fazenda;</li>
+        <li>Produtos disponíveis;</li>
+        <li>Alterações de preços, horários ou informações importantes;</li>
+        <li>Oportunidades que possam ser divulgadas nas redes sociais.</li>
+    </ul>
+    <p>Felipe se compromete a realizar o trabalho com cuidado, respeito à história da Fazenda e atenção à imagem da marca.</p>
+    <p>As decisões importantes sobre preços, vendas, condições comerciais e funcionamento da Fazenda serão sempre alinhadas com Alexandre.</p>
+
+    <h2>5. Uso de Imagens e Conteúdos</h2>
+    <p>As fotos, vídeos, artes, roteiros e conteúdos produtos durante a parceria poderão ser utilizados pela Fazenda Resgatinho em seus canais de divulgação.</p>
+    <p>Felipe poderá utilizar alguns trabalhos realizados em seu portfólio profissional, sempre com respeito à imagem da Fazenda e sem divulgar informações internas ou estratégicas.</p>
+    <p>Quando houver visitantes aparecendo em fotos ou vídeos, a Fazenda e Felipe buscarão, sempre que possível, confirmar se há autorização para uso de imagem, especialmente em conteúdos de divulgação.</p>
+
+    <h2>6. Ajustes e Encerramento</h2>
+    <p>A parceria foi planejada para acontecer durante 6 meses, período necessário para organizar a comunicação, criar uma rotina de conteúdos e desenvolver as estratégias da Fazenda Resgatinho.</p>
+    <p>Caso seja necessário encerrar a parceria antes do término desse período, pedimos que a outra parte seja avisada com pelo menos 30 dias de antecedência, para que os conteúdos, atendimentos e ações em andamento possam ser organizados com tranquilidade.</p>
+    <p>No caso de encerramento antes dos 6 meses, será pago um valor de organização e encerramento de R$ 400,00, além do valor referente ao mês em que o trabalho estiver sendo realizado.</p>
+    <p>Esse valor não será aplicado caso o encerramento aconteça por comum acordo entre as duas partes.</p>
+    <p>Após os 6 meses, a parceria poderá ser renovada caso Alexandre e Felipe desejem continuar.</p>
+
+    <h2>7. Aceite</h2>
+    <p>Ao concordarem com este acordo, as partes confirmam que compreenderam os pontos apresentados e desejam seguir com a parceria de forma respeitosa, transparente e colaborativa.</p>
+
+    <div class="signatures-table">
+        <div class="signature-row">
+            <div class="signature-cell">
+                <p><strong>FAZENDA RESGATINHO</strong></p>
+                <p>Responsável: Alexandre</p>
+                <div class="line"></div>
+                <p>Assinatura</p>
+                <p>Data: ____ / ____ / ______</p>
+            </div>
+            <div class="signature-cell">
+                <p><strong>RESPONSÁVEL PELA GESTÃO DE COMUNICAÇÃO</strong></p>
+                <p>Felipe</p>
+                <div class="line"></div>
+                <p>Assinatura</p>
+                <p>Data: ____ / ____ / ______</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+"""
+
+with open("Acordo_Parceria_Fazenda_Resgatinho_v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+HTML("Acordo_Parceria_Fazenda_Resgatinho_v2.html").write_pdf("Acordo_Parceria_Fazenda_Resgatinho_v2.pdf")
+print("PDF generated successfully")
